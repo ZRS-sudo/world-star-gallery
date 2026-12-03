@@ -1,0 +1,8 @@
+/build/
+/.vs/
+/screenshots/
+*.obj
+*.mtl
+*.blend
+*.exe
+*.pdb

@@ -1,0 +1,21 @@
+cmake_minimum_required(VERSION 3.20)
+project(WorldStarGallery LANGUAGES C CXX)
+
+if(NOT WIN32)
+    message(FATAL_ERROR "World Star Gallery uses Windows Imaging Component.")
+endif()
+
+find_package(OpenGL REQUIRED)
+find_package(glfw3 3.3 CONFIG REQUIRED)
+set(GLAD_ROOT "" CACHE PATH "Root of generated GLAD 0.1.x C files")
+if(NOT EXISTS "${GLAD_ROOT}/src/glad.c" OR NOT EXISTS "${GLAD_ROOT}/include/glad/glad.h")
+    message(FATAL_ERROR "Set GLAD_ROOT to the generated OpenGL 3.3 Core GLAD directory.")
+endif()
+
+add_executable(CG main.cpp "${GLAD_ROOT}/src/glad.c")
+target_compile_features(CG PRIVATE cxx_std_17)
+target_include_directories(CG PRIVATE "${GLAD_ROOT}/include")
+target_link_libraries(CG PRIVATE glfw OpenGL::GL windowscodecs ole32)
+if(MSVC)
+    target_compile_options(CG PRIVATE /utf-8)
+endif()
